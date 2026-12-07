@@ -17,7 +17,7 @@ func NewEmpleado(id int, nombre string, pin string) (*Empleado, error) {
 	if nombre == "" {
 		return nil, errors.New("El nombre del empleado no puede estar vacio")
 	}
-	if len(pin) < 6 {
+	if len(pin) <= 5 {
 		return nil, errors.New("el pin debe tener al menos 6 caracteres")
 	}
 	return &Empleado{id, nombre, pin}, nil
@@ -31,7 +31,7 @@ func (e Empleado) Nombre() string { return e.nombre }
 
 // SetPin actualiza el Pin de seguridad aplicando validacion mediante un recptor puntero
 func (e *Empleado) SetPin(nuevoPin string) error {
-	if len(nuevoPin) < 6 {
+	if len(nuevoPin) <= 5 {
 		return errors.New("El pin debe tener al menos 6 caracteres")
 	}
 	e.pin = nuevoPin

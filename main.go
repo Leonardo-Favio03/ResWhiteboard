@@ -13,11 +13,11 @@ func main() {
 	fmt.Println("=== SISTEMA POS MÓVIL Y CUADRE DE CAJA (GO POO) ===")
 
 	// 1. Crear empleado y validar acceso (Encapsulación y Constructores)
-	cajero, err := usuarios.NewEmpleado(1, "Carlos Pérez", "2026")
+	cajero, err := usuarios.NewEmpleado(1, "Carlos Pérez", "122026")
 	if err != nil {
 		log.Fatal(err)
 	}
-	if !cajero.ValidarAcceso("2026") {
+	if !cajero.ValidarAcceso("122026") {
 		log.Fatal("PIN incorrecto")
 	}
 	fmt.Printf("[OK] Cajero autenticado: %s\n", cajero.Nombre())
