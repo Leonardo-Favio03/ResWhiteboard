@@ -31,6 +31,30 @@ ResWhiteboard/
 └── main.go                  # Punto de entrada y orquestación
 ```
 
+
+## 🧠 Decisiones de Diseño (Aprendizaje Autónomo 2)
+
+Evolución del sistema de Punto de Venta (POS) hacia la Programación Orientada a Objetos en Go, incorporando estructuras (`structs`), encapsulación, manejo explícito de errores y polimorfismo mediante interfaces.
+### 1. Modelado de Entidades (`structs`)
+Se transformaron las funciones procedimentales en entidades con responsabilidad única:
+* **`Empleado` (`usuarios`)**: Garantiza la trazabilidad de quién opera el sistema mediante validación de PIN.
+* **`Producto` y `Adicional` (`catalogo`)**: Permite componer platos base con modificadores dinámicos sin duplicar productos en el menú.
+* **`Orden` e `ItemOrden` (`pedidos`)**: Separa la cabecera del pedido (quién cobra y estado de pago) de las líneas de detalle.
+* **`CajaDiaria` (`finanzas`)**: Centraliza la auditoría financiera separando los canales de ingreso.
+
+### 2. Elección de Estructuras de Datos (`slice` vs `map`)
+* **Uso de `map[int]*Producto` en `Menu`**: Elegido porque el cajero busca platos por su identificador (`ID`) al momento de digitar. El mapa garantiza búsquedas en tiempo constante $O(1)$ y evita duplicidad de claves.
+* **Uso de `[]ItemOrden` y `[]Adicional` (Slices)**: Elegidos porque en la toma de pedidos importa el orden secuencial en que el cliente solicita los productos y adicionales para imprimirlos o listarlos tal como fueron dictados.
+
+### 3. Receptores de Valor vs. Receptores de Puntero
+* **Receptores de Puntero (`*Orden`, `*Producto`, `*CajaDiaria`)**: Se utilizan en métodos mutadores y *setters* (`AgregarItem`, `SetPrecioBase`, `ProcesarPagosOrden`) porque modifican el estado interno del struct original en memoria y evitan copias innecesarias.
+* **Receptores de Valor (`Orden`, `Empleado`)**: Se utilizan en *getters* y métodos de solo lectura (`CalcularTotal()`, `Nombre()`, `ValidarAcceso()`) garantizando inmutabilidad durante las consultas.
+
+### 4. Encapsulación y Polimorfismo
+* **Encapsulación**: Todos los atributos de los structs inician en minúscula (no exportados). El acceso se controla mediante constructores `NewX` y *setters* que validan reglas de negocio (ej. evitar precios negativos o PIN menores a 4 dígitos).
+* **Interfaces y Polimorfismo**: Se definió la interfaz `MetodoPago` implementada por `PagoEfectivo` y `PagoTransferencia`. Esto permite que `ProcesarPagosOrden` reciba un slice `[]MetodoPago`, soportando pagos mixtos en una misma orden de forma polimórfica y extensible a futuros medios de pago.
+
+
 ## 🚀 Cómo verificar y compilar el proyecto
 
 Asegúrate de tener instalado **Go (versión 1.21 o superior)**. Clona este repositorio y ejecuta los siguientes comandos en la raíz del proyecto:
